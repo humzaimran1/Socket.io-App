@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Socket.IO Chat</title>
+    <style>
+      body {
+        
+        font-family: Arial, sans-serif;
+        background: #4d95ac;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .chat-container {
+        width: 400px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      h2 {
+        margin: 0;
+        padding: 15px;
+        background: #007bff;
+        color: white;
+        text-align: center;
+      }
+
+      #messages {
+        list-style: none;
+        margin: 0;
+        padding: 10px;
+        flex: 1;
+        overflow-y: auto;
+        max-height: 300px;
+      }
+
+      #messages li {
+        background: #e9ecef;
+        margin: 5px 0;
+        padding: 8px 12px;
+        border-radius: 5px;
+      }
+
+      #form {
+        display: flex;
+        border-top: 1px solid #ddd;
+      }
+
+      #input {
+        flex: 1;
+        border: none;
+        padding: 10px;
+        font-size: 16px;
+        outline: none;
+      }
+
+      button {
+        background: #007bff;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s;
+      }
+
+      button:hover {
+        background: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="chat-container">
+      <h2>Simple Chat</h2>
+      <ul id="messages"></ul>
+
+      <form id="form">
+        <input id="input" autocomplete="off" placeholder="Type a message..." />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <!-- Import socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io(); // connect to server
+
+      const form = document.getElementById("form");
+      const input = document.getElementById("input");
+      const messages = document.getElementById("messages");
+
+      // Send message to server
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (input.value) {
+          socket.emit("chat message", input.value); // send to server
+          input.value = "";
+        }
+      });
+
+      // Receive message from server
+      socket.on("chat message", (msg) => {
+        const li = document.createElement("li");
+        li.textContent = msg;
+        messages.appendChild(li);
+      });
+    </script>
+  </body>
+</html>
